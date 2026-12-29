@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --lf-canvas: #fbfbfd;
+  --lf-grouped: #f2f2f7;
+  --lf-surface: #ffffff;
+  --lf-sidebar: #f3f3f6;
+  --lf-atmos-1: #eef1f8;
+  --lf-atmos-2: #f6f7fb;
+  --lf-atmos-3: #ebeff7;
+
+  --lf-label: #111113;
+  --lf-label-secondary: #63636a;
+  --lf-label-tertiary: #8e8e95;
+
+  --lf-hairline: rgba(0, 0, 0, 0.08);
+  --lf-fill: rgba(118, 118, 128, 0.11);
+  --lf-fill-soft: rgba(118, 118, 128, 0.065);
+  --lf-hover: rgba(0, 0, 0, 0.045);
+
+  --lf-glass-thin: rgba(255, 255, 255, 0.42);
+  --lf-glass-regular: rgba(255, 255, 255, 0.58);
+  --lf-glass-elevated: rgba(255, 255, 255, 0.72);
+  --lf-glass-sidebar: rgba(255, 255, 255, 0.68);
+  --lf-glass-nested: rgba(255, 255, 255, 0.56);
+  --lf-specular: rgba(255, 255, 255, 0.82);
+  --lf-shadow: 0 12px 32px -12px rgba(17, 17, 26, 0.09), 0 2px 6px -1px rgba(17, 17, 26, 0.05);
+  --lf-shadow-lg: 0 28px 64px -20px rgba(17, 17, 26, 0.14), 0 4px 14px -2px rgba(17, 17, 26, 0.06);
+
+  --lf-accent: #007aff;
+  --lf-accent-fill: rgba(0, 122, 255, 0.11);
+  --lf-accent-border: rgba(0, 122, 255, 0.34);
+
+  --lf-green: #34c759;
+  --lf-orange: #ff9500;
+  --lf-red: #ff3b30;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --lf-canvas: #0e0e11;
+  --lf-grouped: #09090b;
+  --lf-surface: #17171b;
+  --lf-sidebar: #16161a;
+  --lf-atmos-1: #0a0b10;
+  --lf-atmos-2: #0e1017;
+  --lf-atmos-3: #08090d;
+
+  --lf-label: #f2f2f7;
+  --lf-label-secondary: #9e9ea7;
+  --lf-label-tertiary: #6c6c74;
+
+  --lf-hairline: rgba(255, 255, 255, 0.1);
+  --lf-fill: rgba(255, 255, 255, 0.1);
+  --lf-fill-soft: rgba(255, 255, 255, 0.055);
+  --lf-hover: rgba(255, 255, 255, 0.065);
+
+  --lf-glass-thin: rgba(28, 28, 35, 0.42);
+  --lf-glass-regular: rgba(28, 28, 35, 0.56);
+  --lf-glass-elevated: rgba(34, 34, 43, 0.72);
+  --lf-glass-sidebar: rgba(24, 24, 31, 0.68);
+  --lf-glass-nested: rgba(255, 255, 255, 0.065);
+  --lf-specular: rgba(255, 255, 255, 0.15);
+  --lf-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --lf-shadow-lg: 0 32px 72px -20px rgba(0, 0, 0, 0.62), 0 6px 18px rgba(0, 0, 0, 0.34);
+
+  --lf-green: #30d158;
+  --lf-orange: #ff9f0a;
+  --lf-red: #ff453a;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Text",
+      "SF Pro Display",
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei UI",
+      "Segoe UI",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--lf-label);
+    background-color: var(--lf-atmos-2);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: linear-gradient(
+      145deg,
+      var(--lf-atmos-1) 0%,
+      var(--lf-atmos-2) 48%,
+      var(--lf-atmos-3) 100%
+    );
+    background-attachment: fixed;
+    color: var(--lf-label);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--lf-accent-fill);
+    color: var(--lf-label);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Liquid Glass Material Tiers (aligned with lib/design_system/components/surface.dart) */
+.lf-glass-thin {
+  background: var(--lf-glass-thin);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid var(--lf-hairline);
+  box-shadow: inset 0 1px 0 var(--lf-specular);
+}
+
+.lf-glass-regular {
+  background: var(--lf-glass-regular);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--lf-hairline);
+  box-shadow: inset 0 1px 0 var(--lf-specular), var(--lf-shadow);
+}
+
+.lf-glass-elevated {
+  background: var(--lf-glass-elevated);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--lf-hairline);
+  box-shadow: inset 0 1px 0 var(--lf-specular), var(--lf-shadow-lg);
+}
+
+.lf-glass-sidebar {
+  background: var(--lf-glass-sidebar);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid var(--lf-hairline);
+  box-shadow: inset 0 1px 0 var(--lf-specular);
+}
+
+.lf-surface-card {
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-hairline);
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-nested-card {
+  background: var(--lf-glass-nested);
+  border: 1px solid var(--lf-hairline);
+  box-shadow: inset 0 1px 0 var(--lf-specular);
+}
+
+/* Monochrome dark-mode adaptation for dark-ink provider SVGs */
+:root[data-theme="dark"] .lf-svg-invert-dark {
+  filter: invert(1) brightness(1.15);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lf-glass-thin,
+  .lf-glass-regular,
+  .lf-glass-elevated,
+  .lf-glass-sidebar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--lf-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
